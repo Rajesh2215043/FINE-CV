@@ -213,8 +213,23 @@ function PasswordFieldOnly({
 }
 
 function safeNext(raw: string | null | undefined): string {
-  if (raw && raw.startsWith('/') && !raw.startsWith('//')) return raw;
-  return '/resumes';
+  const fallback = '/resumes';
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || /[\\\\\u0000-\u001F\u007F]/.test(raw)) return fallback;
+
+  try {
+    const target = new URL(raw, window.location.origin);
+    const decodedPathname = decodeURIComponent(target.pathname);
+    if (
+      target.origin !== window.location.origin ||
+      decodedPathname.startsWith('//') ||
+      /[\\\\\u0000-\u001F\u007F]/.test(decodedPathname)
+    ) {
+      return fallback;
+    }
+    return `${target.pathname}${target.search}${target.hash}`;
+  } catch {
+    return fallback;
+  }
 }
 
 /* --------------------------------- Login --------------------------------- */

@@ -147,20 +147,24 @@ export function ImportResumeModal({
     setParsed((p) => (p ? { ...p, personal: { ...p.personal, [key]: value } } : p));
   };
 
+  const canImport = parsed
+    ? hasUsableParsed({ ...parsed, sections: parsed.sections.filter((s) => selected.has(s.id)) })
+    : false;
+
   const importNow = async () => {
     if (!parsed || saving) return;
-    if (!selected.size) {
-      setError('Select at least one section to import.');
+    const chosen: ParsedResult = {
+      personal: { ...parsed.personal },
+      links: parsed.links,
+      sections: parsed.sections.filter((s) => selected.has(s.id)),
+    };
+    if (!hasUsableParsed(chosen)) {
+      setError('Add personal details, links, or at least one section to import.');
       return;
     }
     setSaving(true);
     setError('');
     try {
-      const chosen: ParsedResult = {
-        personal: { ...parsed.personal },
-        links: parsed.links,
-        sections: parsed.sections.filter((s) => selected.has(s.id)),
-      };
       const content = parsedToContent(chosen);
       const template = templateId ? getTemplate(templateId) : null;
       const created = await createFromImport(content, template);
@@ -219,7 +223,7 @@ export function ImportResumeModal({
               <button type="button" className="btn-secondary" onClick={onClose} disabled={saving}>
                 Cancel
               </button>
-              <button type="button" className="btn-primary" onClick={() => void importNow()} disabled={saving || selected.size === 0}>
+              <button type="button" className="btn-primary" onClick={() => void importNow()} disabled={saving || !canImport}>
                 {saving ? <Spinner /> : <Check className="h-4 w-4" />}
                 {saving ? 'Importing…' : `Import resume${selected.size ? ` (${selected.size} section${selected.size === 1 ? '' : 's'})` : ''}`}
               </button>

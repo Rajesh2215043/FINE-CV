@@ -125,7 +125,7 @@ Import an existing resume and have it parsed into editable sections:
 | --- | --- |
 | Framework | React 18 + TypeScript + Vite 5 |
 | Styling | Tailwind CSS 3, CSS-variable design tokens |
-| Routing | react-router-dom 6 |
+| Routing | react-router-dom 7 |
 | State | Zustand (auth, resume editor, UI/theme/toasts) |
 | Backend | Supabase (Postgres + Auth + RLS), `@supabase/supabase-js` |
 | Drag & drop | `@dnd-kit` |
@@ -315,7 +315,7 @@ load safely as new design fields are added.
 **Routing**
 | Path | Page | Auth |
 | --- | --- | --- |
-| `/` | Redirects to `/resumes` or `/login` | — |
+| `/` | Public landing page when signed out; `/resumes` when signed in | — |
 | `/login`, `/signup`, `/forgot-password`, `/reset-password` | Auth pages | Public |
 | `/auth/callback` | OAuth callback (Google) | Public |
 | `/resumes` | Dashboard | Required |
@@ -324,9 +324,7 @@ load safely as new design fields are added.
 | `/resume/:id/ai-tools` | Editor — AI Tools | Required |
 | `/resume/:shareId` | Public shared resume (read-only) | Public |
 
-Note the share link uses the resume's `share_token` UUID at
-`/resume/:shareId`; the editor lives under the resume's own UUID with a tab
-segment, so the two never collide.
+Note a share link uses the resume's `share_token` UUID at `/resume/:shareId`. Editors use `/resume/:id/content`, `/resume/:id/customization`, or `/resume/:id/ai-tools`; there is no protected bare `/resume/:id` editor route.
 
 **Idle timeout.** `src/lib/idleSession.ts` records genuine activity
 (pointer/keyboard/touch/scroll) in `localStorage`, shared across tabs. Fresh

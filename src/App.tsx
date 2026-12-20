@@ -8,7 +8,6 @@ import {
   Routes,
   useLocation,
   useNavigate,
-  useParams,
 } from 'react-router-dom';
 import { AlertTriangle, FileQuestion, RefreshCw } from 'lucide-react';
 import { Brand } from './components/Brand';
@@ -22,6 +21,7 @@ import {
 } from './pages/AuthPages';
 import { DashboardPage } from './pages/Dashboard';
 import { EditorPage } from './pages/Editor';
+import { LandingPage } from './pages/LandingPage';
 import { SharedResumePage } from './pages/SharedResumePage';
 import { useAuthStore } from './store/authStore';
 
@@ -51,7 +51,11 @@ function RootRedirect() {
   }, [init]);
 
   if (!initialized) return <FullScreenLoader label="Getting things ready…" />;
-  return <Navigate to={user ? '/resumes' : timedOut ? '/login?reason=timeout' : '/login'} replace />;
+  if (user) return <Navigate to="/resumes" replace />;
+  // Idle-timeout sign-outs land on the login page with an explanation;
+  // everyone else signed out sees the public landing page at the root.
+  if (timedOut) return <Navigate to="/login?reason=timeout" replace />;
+  return <LandingPage />;
 }
 
 function RequireAuth() {
@@ -72,11 +76,6 @@ function RequireAuth() {
     return <Navigate to={`/login?${reason}next=${encodeURIComponent(next)}`} replace />;
   }
   return <Outlet />;
-}
-
-function EditorRedirect() {
-  const { resumeId = '' } = useParams();
-  return <Navigate to={`/resume/${resumeId}/content`} replace />;
 }
 
 /**
@@ -200,7 +199,6 @@ export default function App() {
           {/* Authenticated routes */}
           <Route element={<RequireAuth />}>
             <Route path="/resumes" element={<DashboardPage />} />
-            <Route path="/resume/:resumeId" element={<EditorRedirect />} />
             <Route path="/resume/:resumeId/content" element={<EditorPage tab="content" />} />
             <Route path="/resume/:resumeId/customization" element={<EditorPage tab="customization" />} />
             <Route path="/resume/:resumeId/ai-tools" element={<EditorPage tab="ai-tools" />} />

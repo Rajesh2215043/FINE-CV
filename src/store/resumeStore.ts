@@ -195,7 +195,7 @@ export const useResumeStore = create<ResumeState>((set, get) => ({
 
   createFromTemplate: async (template) => {
     const titles = get().resumes.map((r) => r.title);
-    const record = makeRecord(template, makeResumeTitle(titles), { populated: false });
+    const record = makeRecord(template, makeResumeTitle(titles), { populated: true });
     const created = await api.createResume(record);
     set((s) => ({
       resumes: [created, ...s.resumes.filter((r) => r.id !== created.id)],
@@ -270,7 +270,7 @@ export const useResumeStore = create<ResumeState>((set, get) => ({
 
   deleteById: async (id) => {
     await api.deleteResume(id);
-    cancelScheduledSave();
+    if (get().current?.id === id) cancelScheduledSave();
     clearDraft(id);
     set((s) => ({
       resumes: s.resumes.filter((r) => r.id !== id),

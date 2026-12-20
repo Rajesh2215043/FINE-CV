@@ -546,7 +546,7 @@ function CoverLetterModal({ open, onClose, resume }: { open: boolean; onClose: (
             </span>
           </div>
           <textarea
-            readOnly
+            onChange={(event) => setLetter(event.target.value)}
             value={letter}
             rows={17}
             aria-label="Generated cover letter"

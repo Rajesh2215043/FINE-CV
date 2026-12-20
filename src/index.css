@@ -407,3 +407,72 @@ input[type='range'].rv-range::-moz-range-thumb {
     min-height: 40px;
   }
 }
+
+/* ========================================================================== */
+/*                         Landing page: 3D + reveal                          */
+/* ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* CSS-3D hero scene: layered resume sheets with preserve-3d depth.
+   Flat surfaces only — depth comes from perspective/rotation, not shadows. */
+.landing-scene {
+  perspective: 1400px;
+}
+.landing-tilt {
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+  will-change: transform;
+}
+.landing-layer-main {
+  transform: translateZ(30px);
+}
+.landing-layer-back {
+  transform: rotateY(-16deg) rotateX(5deg) translateZ(-80px);
+}
+.landing-chip {
+  animation: landing-float 5s ease-in-out infinite alternate;
+}
+.landing-chip:nth-child(3) {
+  animation-delay: -1.6s;
+}
+.landing-chip:nth-child(4) {
+  animation-delay: -3.1s;
+}
+@keyframes landing-float {
+  from {
+    margin-top: 0;
+  }
+  to {
+    margin-top: -8px;
+  }
+}
+
+/* Scroll reveal (IntersectionObserver adds .is-visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .landing-chip {
+    animation: none;
+  }
+  .landing-tilt {
+    transition: none;
+  }
+}

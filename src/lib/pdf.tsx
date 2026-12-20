@@ -812,7 +812,24 @@ export function PdfResume({ content, design }: { content: ResumeContent; design:
                 bottom: 0,
                 backgroundColor: '#18181B',
               }}
-            />
+            >
+              {palette.image ? (
+                <Image
+                  src={palette.image}
+                  style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, objectFit: 'cover' }}
+                />
+              ) : null}
+              <View
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  backgroundColor: 'rgba(9,9,11,0.72)',
+                }}
+              />
+            </View>
           ) : null}
           {palette.border ? (
             <View
