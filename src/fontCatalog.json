@@ -1,0 +1,212 @@
+[
+  {
+    "label": "Lora",
+    "slug": "lora",
+    "group": "serif",
+    "google": "Lora"
+  },
+  {
+    "label": "Source Serif Pro",
+    "slug": "source-serif-pro",
+    "group": "serif",
+    "google": "Source Serif 4"
+  },
+  {
+    "label": "Zilla Slab",
+    "slug": "zilla-slab",
+    "group": "serif",
+    "google": "Zilla Slab"
+  },
+  {
+    "label": "PT Serif",
+    "slug": "pt-serif",
+    "group": "serif",
+    "google": "PT Serif"
+  },
+  {
+    "label": "Literata",
+    "slug": "literata",
+    "group": "serif",
+    "google": "Literata"
+  },
+  {
+    "label": "EB Garamond",
+    "slug": "eb-garamond",
+    "group": "serif",
+    "google": "EB Garamond"
+  },
+  {
+    "label": "Latin Modern",
+    "slug": "latin-modern",
+    "group": "serif",
+    "google": "EB Garamond"
+  },
+  {
+    "label": "Aleo",
+    "slug": "aleo",
+    "group": "serif",
+    "google": "Aleo"
+  },
+  {
+    "label": "Crimson Pro",
+    "slug": "crimson-pro",
+    "group": "serif",
+    "google": "Crimson Pro"
+  },
+  {
+    "label": "Cormorant Garamond",
+    "slug": "cormorant-garamond",
+    "group": "serif",
+    "google": "Cormorant Garamond"
+  },
+  {
+    "label": "Vollkorn",
+    "slug": "vollkorn",
+    "group": "serif",
+    "google": "Vollkorn"
+  },
+  {
+    "label": "Amiri",
+    "slug": "amiri",
+    "group": "serif",
+    "google": "Amiri"
+  },
+  {
+    "label": "Crimson Text",
+    "slug": "crimson-text",
+    "group": "serif",
+    "google": "Crimson Text"
+  },
+  {
+    "label": "Alegreya",
+    "slug": "alegreya",
+    "group": "serif",
+    "google": "Alegreya"
+  },
+  {
+    "label": "Source Sans Pro",
+    "slug": "source-sans-pro",
+    "group": "sans",
+    "google": "Source Sans 3"
+  },
+  {
+    "label": "Karla",
+    "slug": "karla",
+    "group": "sans",
+    "google": "Karla"
+  },
+  {
+    "label": "Mulish",
+    "slug": "mulish",
+    "group": "sans",
+    "google": "Mulish"
+  },
+  {
+    "label": "Lato",
+    "slug": "lato",
+    "group": "sans",
+    "google": "Lato"
+  },
+  {
+    "label": "Titillium Web",
+    "slug": "titillium-web",
+    "group": "sans",
+    "google": "Titillium Web"
+  },
+  {
+    "label": "Work Sans",
+    "slug": "work-sans",
+    "group": "sans",
+    "google": "Work Sans"
+  },
+  {
+    "label": "Barlow",
+    "slug": "barlow",
+    "group": "sans",
+    "google": "Barlow"
+  },
+  {
+    "label": "Jost",
+    "slug": "jost",
+    "group": "sans",
+    "google": "Jost"
+  },
+  {
+    "label": "Fira Sans",
+    "slug": "fira-sans",
+    "group": "sans",
+    "google": "Fira Sans"
+  },
+  {
+    "label": "Roboto",
+    "slug": "roboto",
+    "group": "sans",
+    "google": "Roboto"
+  },
+  {
+    "label": "Rubik",
+    "slug": "rubik",
+    "group": "sans",
+    "google": "Rubik"
+  },
+  {
+    "label": "Asap",
+    "slug": "asap",
+    "group": "sans",
+    "google": "Asap"
+  },
+  {
+    "label": "Nunito",
+    "slug": "nunito",
+    "group": "sans",
+    "google": "Nunito"
+  },
+  {
+    "label": "Open Sans",
+    "slug": "open-sans",
+    "group": "sans",
+    "google": "Open Sans"
+  },
+  {
+    "label": "IBM Plex Sans",
+    "slug": "ibm-plex-sans",
+    "group": "sans",
+    "google": "IBM Plex Sans"
+  },
+  {
+    "label": "Inconsolata",
+    "slug": "inconsolata",
+    "group": "mono",
+    "google": "Inconsolata"
+  },
+  {
+    "label": "Source Code Pro",
+    "slug": "source-code-pro",
+    "group": "mono",
+    "google": "Source Code Pro"
+  },
+  {
+    "label": "IBM Plex Mono",
+    "slug": "ibm-plex-mono",
+    "group": "mono",
+    "google": "IBM Plex Mono"
+  },
+  {
+    "label": "Overpass Mono",
+    "slug": "overpass-mono",
+    "group": "mono",
+    "google": "Overpass Mono"
+  },
+  {
+    "label": "Space Mono",
+    "slug": "space-mono",
+    "group": "mono",
+    "google": "Space Mono"
+  },
+  {
+    "label": "Courier Prime",
+    "slug": "courier-prime",
+    "group": "mono",
+    "google": "Courier Prime"
+  }
+]
